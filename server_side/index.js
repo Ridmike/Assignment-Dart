@@ -26,3 +26,4 @@ app.listen(PORT, () => {
 
 // Routes
 app.use('/products', require('./routes/product'));
+app.use('/users', require('./routes/user'));
