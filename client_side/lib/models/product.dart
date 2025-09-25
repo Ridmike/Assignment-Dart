@@ -17,12 +17,12 @@ class Product {
 
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
-      id: json['id'],
-      name: json['name'],
-      price: (json['price'] as num).toDouble(),
-      description: json['description'],
-      imageUrl: json["image"] ?? "",
-      category: json['category'],
+      id: json['id'] ?? json['_id'] ?? '',
+      name: json['name'] ?? '',
+      price: (json['price'] as num?)?.toDouble() ?? 0.0,
+      description: json['description'] ?? '',
+      imageUrl: json["image"] ?? json["imageUrl"] ?? '',
+      category: json['category'] ?? '',
     );
   }
 }
